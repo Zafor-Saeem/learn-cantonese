@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Games — Learn Cantonese</title>
+  <meta name="description" content="Four Cantonese games for beginners and kids: flashcards, memory match, listening practice and a quick quiz.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐼</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="site-header"></header>
+
+<main class="wrap section">
+
+  <div class="center">
+    <h1>🎮 Games</h1>
+    <p class="lead">Pick a game. Each one practises a different skill, so try them all.</p>
+  </div>
+
+  <!-- your running totals -->
+  <div class="stat-row" id="game-stats" style="justify-content:center; margin:26px 0 34px"></div>
+
+  <div class="grid grid-2">
+
+    <a class="tile c-purple" href="flashcards.html">
+      <span class="tile-emoji">🃏</span>
+      <h3>Flashcards <span class="hanzi" style="color:var(--purple)">閃卡</span></h3>
+      <p>See the Cantonese, guess the meaning, flip to check. The classic — best
+         for meeting brand-new words. <strong>Trains: reading + recall</strong></p>
+    </a>
+
+    <a class="tile c-teal" href="match.html">
+      <span class="tile-emoji">🧠</span>
+      <h3>Memory Match <span class="hanzi" style="color:var(--teal)">配對遊戲</span></h3>
+      <p>Flip cards two at a time and pair each word with its picture. Kids love
+         this one. <strong>Trains: word–meaning links</strong></p>
+    </a>
+
+    <a class="tile c-blue" href="listen.html">
+      <span class="tile-emoji">👂</span>
+      <h3>Listen &amp; Choose <span class="hanzi" style="color:var(--blue)">聽力練習</span></h3>
+      <p>You only hear the word — no reading. Pick the right one from four.
+         <strong>Trains: your ear for tones</strong></p>
+    </a>
+
+    <a class="tile c-coral" href="quiz.html">
+      <span class="tile-emoji">⚡</span>
+      <h3>Quick Quiz <span class="hanzi" style="color:var(--coral)">小測驗</span></h3>
+      <p>Ten fast questions from every topic. Beat your own high score.
+         <strong>Trains: everything at once</strong></p>
+    </a>
+
+    <a class="tile c-yellow" href="tones.html">
+      <span class="tile-emoji">🎵</span>
+      <h3>Tone Trainer <span class="hanzi" style="color:var(--yellow)">聲調</span></h3>
+      <p>Six tones, one sound. Listen and guess which tone you heard — the single
+         most useful skill in Cantonese. <strong>Trains: tone hearing</strong></p>
+    </a>
+
+    <a class="tile c-green" href="lessons.html">
+      <span class="tile-emoji">📚</span>
+      <h3>Back to lessons <span class="hanzi" style="color:var(--green)">課程</span></h3>
+      <p>Stuck on a game? Go back and listen through a topic first, then come
+         back and try again.</p>
+    </a>
+
+  </div>
+
+  <div class="card center" style="margin-top:34px">
+    <h3>⭐ Your stars</h3>
+    <p style="color:var(--ink-soft)">Stars are saved in this browser. Clearing your browser data resets them.</p>
+    <button class="btn btn-ghost btn-sm" id="reset-progress">🔄 Reset my progress</button>
+  </div>
+
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/speech.js"></script>
+<script src="js/app.js"></script>
+<script>
+  /* This page is small enough that its script lives right here. */
+  document.addEventListener("DOMContentLoaded", function () {
+
+    function drawStats() {
+      var p = Progress.get();
+      $("#game-stats").innerHTML = [
+        { n: p.stars,          label: "stars ⭐" },
+        { n: p.learned.length, label: "words practised" },
+        { n: Progress.getBest("quiz"),   label: "best quiz score" },
+        { n: Progress.getBest("listen"), label: "best listening score" }
+      ].map(function (s) {
+        return '<div class="stat"><b>' + s.n + '</b><span>' + s.label + '</span></div>';
+      }).join("");
+    }
+
+    drawStats();
+
+    $("#reset-progress").addEventListener("click", function () {
+      if (confirm("Reset all your stars and progress? This can't be undone.")) {
+        Progress.reset();
+        drawStats();
+      }
+    });
+  });
+</script>
+</body>
+</html>

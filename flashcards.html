@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flashcards — Learn Cantonese</title>
+  <meta name="description" content="Cantonese flashcards with audio and Jyutping. Flip the card to check your answer.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐼</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="site-header"></header>
+
+<main class="wrap section">
+
+  <div class="center">
+    <h1>🃏 Flashcards</h1>
+    <p class="lead">Read the Cantonese, say what you think it means, then tap the card to check.</p>
+  </div>
+
+  <div class="game-shell" style="margin-top:30px">
+
+    <div id="notice-host"></div>
+
+    <!-- choose a topic -->
+    <div class="filter-bar" id="topic-bar" role="group" aria-label="Choose a topic"></div>
+
+    <div class="progress-track"><div class="progress-fill" id="fc-progress"></div></div>
+
+    <div class="game-bar">
+      <span class="score">Card <b id="fc-count">1 / 10</b></span>
+      <span class="score">Known <b id="fc-known">0</b></span>
+      <span class="spacer"></span>
+      <button class="btn btn-ghost btn-sm" id="fc-shuffle">🔀 Shuffle</button>
+    </div>
+
+    <!-- the card itself: click / Enter / Space flips it -->
+    <div class="flashcard" id="flashcard" tabindex="0" role="button"
+         aria-label="Flashcard — activate to flip">
+      <div class="flashcard-inner">
+        <div class="flashcard-face front">
+          <div class="fc-hanzi hanzi" id="fc-hanzi">你好</div>
+          <div class="fc-hint">tap to flip 🔄</div>
+        </div>
+        <div class="flashcard-face back">
+          <div class="fc-emoji" id="fc-emoji">👋</div>
+          <div class="fc-jyut" id="fc-jyut">nei5 hou2</div>
+          <div class="fc-en"   id="fc-en">hello</div>
+          <div class="fc-hint">tap to flip back 🔄</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc-controls">
+      <button class="btn btn-ghost" id="fc-prev">← Back</button>
+      <button class="btn btn-teal icon-btn" id="fc-say" aria-label="Hear this word">🔊</button>
+      <button class="btn btn-ghost icon-btn" id="fc-slow" aria-label="Hear it slowly">🐢</button>
+      <button class="btn btn-primary" id="fc-next">Next →</button>
+    </div>
+
+    <div class="fc-controls" style="margin-top:16px">
+      <button class="btn btn-ghost btn-sm" id="fc-again">🤔 Still learning</button>
+      <button class="btn btn-blue btn-sm" id="fc-know">✅ I knew it!</button>
+    </div>
+
+    <p class="center" style="color:var(--muted); font-size:.88rem; margin-top:20px">
+      Keyboard: <strong>Space</strong> flip · <strong>←</strong> / <strong>→</strong> move · <strong>S</strong> speak
+    </p>
+
+  </div>
+
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/speech.js"></script>
+<script src="js/app.js"></script>
+<script src="js/flashcards.js"></script>
+</body>
+</html>

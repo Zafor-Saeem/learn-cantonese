@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learn Cantonese — fun lessons and games for beginners &amp; kids</title>
+  <meta name="description" content="A free, playful way to start learning Cantonese. Real Jyutping, audio for every word, and games that make new words stick.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐼</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="site-header"></header>
+
+<main>
+
+  <!-- ============================================================ hero -->
+  <section class="hero">
+    <div class="wrap">
+      <div id="notice-host"></div>
+    </div>
+
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill">🇭🇰 廣東話 · Cantonese for beginners</span>
+        <h1>Learn Cantonese the <span>fun</span> way</h1>
+        <p class="lead">
+          Real words, real pronunciation, zero boring drills. Tap any word to hear it,
+          then lock it in with games. Perfect for kids and total beginners.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="lessons.html">📚 Start learning</a>
+          <a class="btn btn-ghost btn-lg" href="games.html">🎮 Play a game</a>
+        </div>
+
+        <div class="stat-row" id="home-stats"></div>
+      </div>
+
+      <!-- A card that shuffles through real vocabulary so the page feels alive -->
+      <div class="hero-card" id="hero-card">
+        <div class="big-emoji" id="hero-emoji">👋</div>
+        <div class="big-hanzi hanzi" id="hero-hanzi">你好</div>
+        <div class="big-jyut" id="hero-jyut">nei5 hou2</div>
+        <div class="big-en" id="hero-en">hello</div>
+        <div class="hero-card-actions">
+          <button class="btn btn-teal icon-btn" id="hero-speak" aria-label="Hear this word">🔊</button>
+          <button class="btn btn-ghost" id="hero-next">Next word →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================== games -->
+  <section class="section">
+    <div class="wrap">
+      <div class="center">
+        <h2>🎮 Learn by playing</h2>
+        <p class="lead">Four games, each one training a different skill.</p>
+      </div>
+
+      <div class="grid grid-4" style="margin-top:32px">
+        <a class="tile c-purple" href="flashcards.html">
+          <span class="tile-emoji">🃏</span>
+          <h3>Flashcards</h3>
+          <span class="tile-hanzi hanzi">閃卡</span>
+          <p>Flip a card, hear the word, decide if you knew it.</p>
+        </a>
+        <a class="tile c-teal" href="match.html">
+          <span class="tile-emoji">🧠</span>
+          <h3>Memory Match</h3>
+          <span class="tile-hanzi hanzi">配對遊戲</span>
+          <p>Find the picture that goes with each Cantonese word.</p>
+        </a>
+        <a class="tile c-blue" href="listen.html">
+          <span class="tile-emoji">👂</span>
+          <h3>Listen &amp; Choose</h3>
+          <span class="tile-hanzi hanzi">聽力練習</span>
+          <p>Hear a word and pick it out of four. Trains your ear.</p>
+        </a>
+        <a class="tile c-coral" href="quiz.html">
+          <span class="tile-emoji">⚡</span>
+          <h3>Quick Quiz</h3>
+          <span class="tile-hanzi hanzi">小測驗</span>
+          <p>Ten questions, see how many stars you can collect.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== categories -->
+  <section class="section">
+    <div class="wrap">
+      <div class="center">
+        <h2>📚 What you'll learn</h2>
+        <p class="lead">Nine topics, everyday words first — the ones you'd actually use on your first day in Hong Kong.</p>
+      </div>
+      <div class="grid grid-3" id="home-categories" style="margin-top:32px"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================== tone hook -->
+  <section class="section">
+    <div class="wrap">
+      <div class="card c-purple" style="text-align:center; border-color:var(--purple)">
+        <span style="font-size:3rem">🎵</span>
+        <h2>Cantonese has six tones</h2>
+        <p class="lead center" style="margin-inline:auto">
+          Say <strong class="hanzi">si</strong> with a high flat voice and it means <em>poem</em> (詩).
+          Say it low and falling and it means <em>time</em> (時). Same sound, different meaning —
+          this is the one thing beginners must get right.
+        </p>
+        <a class="btn btn-purple btn-lg" href="tones.html">🎧 Hear all six tones</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= how-to -->
+  <section class="section">
+    <div class="wrap">
+      <div class="center"><h2>🌟 How to use this site</h2></div>
+      <div class="grid grid-3" style="margin-top:28px">
+        <div class="card">
+          <h3>1. Listen first 👂</h3>
+          <p>Tap the 🔊 on any word before you try to read it. Cantonese spelling
+             won't help you — your ears will.</p>
+        </div>
+        <div class="card">
+          <h3>2. Copy out loud 🗣️</h3>
+          <p>Say it back straight away, even if it feels silly. Tones only stick
+             when your mouth practises them, not just your eyes.</p>
+        </div>
+        <div class="card">
+          <h3>3. Play daily ⭐</h3>
+          <p>Ten minutes of games beats an hour of staring at lists. Collect stars
+             and watch your word count climb.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/speech.js"></script>
+<script src="js/app.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

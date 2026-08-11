@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Six Tones — Learn Cantonese</title>
+  <meta name="description" content="Hear all six Cantonese tones with the same syllable, then test your ear with the tone game.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐼</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="site-header"></header>
+
+<main class="wrap section">
+
+  <div class="center">
+    <h1>🎵 The Six Tones</h1>
+    <p class="lead">
+      In Cantonese the <em>pitch</em> of your voice changes the meaning. All six cards
+      below are the same sound — <strong>si</strong> — but each one is a different word.
+      Tap a card to hear it.
+    </p>
+  </div>
+
+  <div id="notice-host" style="margin-top:24px"></div>
+
+  <!-- the six reference cards -->
+  <div class="tone-grid" id="tone-grid" style="margin-top:30px"></div>
+
+  <!-- ================================================= tone ear training -->
+  <section class="section">
+    <div class="card c-purple" style="border-color:var(--purple)">
+      <div class="center">
+        <h2>🎧 Tone Trainer</h2>
+        <p class="lead center" style="margin-inline:auto">
+          I'll play one of the six. Listen, then tap the tone you think you heard.
+          This is hard at first — that's normal. Everyone starts by guessing.
+        </p>
+      </div>
+
+      <div class="game-shell" style="margin-top:24px">
+
+        <div class="progress-track"><div class="progress-fill" id="tt-progress"></div></div>
+
+        <div class="game-bar">
+          <span class="score">Question <b id="tt-count">1 / 8</b></span>
+          <span class="score">Score <b id="tt-score">0</b></span>
+          <span class="spacer"></span>
+          <button class="btn btn-ghost btn-sm" id="tt-restart">🔄 Restart</button>
+        </div>
+
+        <div class="prompt-card" id="tt-prompt">
+          <div class="p-emoji">🔊</div>
+          <div class="p-sub" style="margin-bottom:14px">Which tone was that?</div>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap">
+            <button class="btn btn-teal" id="tt-replay">🔊 Play again</button>
+            <button class="btn btn-ghost" id="tt-slow">🐢 Slowly</button>
+          </div>
+        </div>
+
+        <div class="options" id="tt-options"></div>
+        <div class="feedback" id="tt-feedback"></div>
+
+        <div class="card result-card pop-in" id="tt-result" style="display:none">
+          <div class="big-emoji">🎼</div>
+          <h2>Ear training done!</h2>
+          <p class="result-score" id="tt-final"></p>
+          <p style="color:var(--ink-soft)" id="tt-note"></p>
+          <div class="result-actions">
+            <button class="btn btn-primary" id="tt-again">Try again</button>
+            <a class="btn btn-ghost" href="listen.html">Word listening</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================== teaching notes -->
+  <section class="section">
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>💡 Why tones matter</h3>
+        <p>Get the tone wrong and you say a completely different word.
+           <span class="hanzi">買</span> <strong>maai5</strong> means <em>buy</em>, but
+           <span class="hanzi">賣</span> <strong>maai6</strong> means <em>sell</em> — opposites!</p>
+        <p>Don't panic though: in a real sentence people usually understand you
+           from context. Aim for close, not perfect.</p>
+      </div>
+      <div class="card">
+        <h3>🎹 A trick that works</h3>
+        <p>Think of tones 1, 3 and 6 as three flat notes: <strong>high</strong>,
+           <strong>middle</strong> and <strong>low</strong>. Learn those three first —
+           they're the easiest.</p>
+        <p>Then add the two that move upward (2 and 5) and the one that sinks (4).
+           Humming them like music helps more than reading about them.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/speech.js"></script>
+<script src="js/app.js"></script>
+<script src="js/tones.js"></script>
+</body>
+</html>

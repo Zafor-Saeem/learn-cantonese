@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quick Quiz — Learn Cantonese</title>
+  <meta name="description" content="Ten quick Cantonese questions. See the English, pick the right Cantonese word.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐼</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="site-header"></header>
+
+<main class="wrap section">
+
+  <div class="center">
+    <h1>⚡ Quick Quiz</h1>
+    <p class="lead">Ten questions. You'll see the meaning — pick the Cantonese that matches.</p>
+  </div>
+
+  <div class="game-shell" style="margin-top:30px">
+
+    <div id="notice-host"></div>
+
+    <div class="filter-bar" id="topic-bar" role="group" aria-label="Choose a topic"></div>
+
+    <div class="progress-track"><div class="progress-fill" id="q-progress"></div></div>
+
+    <div class="game-bar">
+      <span class="score">Question <b id="q-count">1 / 10</b></span>
+      <span class="score">Score <b id="q-score">0</b></span>
+      <span class="spacer"></span>
+      <button class="btn btn-ghost btn-sm" id="q-restart">🔄 Restart</button>
+    </div>
+
+    <div class="prompt-card" id="q-prompt"></div>
+    <div class="options" id="q-options"></div>
+    <div class="feedback" id="q-feedback"></div>
+
+    <div class="card result-card pop-in" id="q-result" style="display:none">
+      <div class="big-emoji">🏁</div>
+      <h2>Round finished!</h2>
+      <p class="result-score" id="q-final"></p>
+      <p style="color:var(--ink-soft)" id="q-note"></p>
+      <div class="result-actions">
+        <button class="btn btn-primary" id="q-again">Play again</button>
+        <a class="btn btn-ghost" href="lessons.html">Review the words</a>
+        <a class="btn btn-ghost" href="games.html">Other games</a>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/speech.js"></script>
+<script src="js/app.js"></script>
+<script src="js/quiz-engine.js"></script>
+<script src="js/quiz.js"></script>
+</body>
+</html>
