@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phrasebook — everyday Cantonese for adults</title>
+  <meta name="description" content="240+ Cantonese phrases adults actually use in Hong Kong — ordering food, taxis, work, rent, doctors, weather, dating — with Jyutping, audio and word-by-word glosses.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐼</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="site-header"></header>
+
+<main class="wrap section">
+
+  <div id="notice-host"></div>
+
+  <div class="center">
+    <h1>💬 Phrasebook</h1>
+    <p class="lead">
+      Real sentences, grouped by the situation you'd say them in. Every phrase
+      comes with a word-by-word gloss, so you can see how it's built and start
+      bending it into your own sentences.
+    </p>
+  </div>
+
+  <!-- one phrase, chosen by the date — same for everyone, changes at midnight -->
+  <section class="potd" id="potd" aria-label="Phrase of the day"></section>
+
+  <!-- search + toggles -->
+  <div class="toolbar">
+    <div class="search-box">
+      <span aria-hidden="true">🔍</span>
+      <input type="search" id="search" placeholder="Search English, Cantonese or Jyutping…"
+             aria-label="Search phrases" autocomplete="off">
+    </div>
+    <button class="chip" id="toggle-gloss" aria-pressed="true">🔎 Word-by-word</button>
+    <button class="chip" id="toggle-saved" aria-pressed="false">⭐ Saved only</button>
+  </div>
+
+  <!-- situation filter -->
+  <div class="filter-bar" id="situation-filter"></div>
+
+  <p class="result-count" id="result-count"></p>
+
+  <div id="phrase-list"></div>
+
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/data-adult.js"></script>
+<script src="js/speech.js"></script>
+<script src="js/app.js"></script>
+<script src="js/phrases.js"></script>
+</body>
+</html>

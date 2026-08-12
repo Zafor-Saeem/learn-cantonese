@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Survival Sprint — 60 seconds of Cantonese</title>
+  <meta name="description" content="Sixty seconds, as many everyday Cantonese phrases as you can recognise. Wrong answers cost you time.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐼</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="site-header"></header>
+
+<main class="wrap section">
+
+  <div class="game-shell">
+
+    <div class="center">
+      <h1>⏱️ Survival Sprint</h1>
+      <p class="lead">
+        Sixty seconds. Read the English, tap the Cantonese. Every correct answer
+        buys you a second back; every wrong one costs you three. Chase your streak.
+      </p>
+    </div>
+
+    <div id="notice-host"></div>
+
+    <!-- start screen -->
+    <div class="card center" id="s-start">
+      <div class="big-emoji" style="font-size:3.4rem">🏃</div>
+      <h2>Ready?</h2>
+      <p class="lead center" style="margin-inline:auto">
+        Phrases are pulled from the whole phrasebook — food, taxis, work, the lot.
+        Your best score is saved on this device.
+      </p>
+      <p><strong>Best so far: <span id="s-best">0</span></strong></p>
+      <button class="btn btn-primary btn-lg" id="s-go">▶️ Start the clock</button>
+    </div>
+
+    <!-- the game -->
+    <div id="s-game" style="display:none">
+      <div class="game-bar">
+        <span class="score">⏱️ <b id="s-clock">60</b>s</span>
+        <span class="score">Score: <b id="s-score">0</b></span>
+        <span class="score streak-badge" id="s-streak"></span>
+        <span class="spacer"></span>
+        <button class="btn btn-ghost btn-sm" id="s-quit">Give up</button>
+      </div>
+
+      <div class="progress-track"><div class="progress-fill timer-fill" id="s-timer"></div></div>
+
+      <div class="prompt-card">
+        <div class="p-sub">How do you say</div>
+        <div class="p-en" id="s-en"></div>
+        <div class="p-sub" id="s-where"></div>
+      </div>
+
+      <div class="options" id="s-options"></div>
+      <div class="feedback" id="s-feedback"></div>
+    </div>
+
+    <!-- result -->
+    <div class="card result-card" id="s-result" style="display:none">
+      <div class="big-emoji">🏁</div>
+      <h2>Time!</h2>
+      <div class="result-score" id="s-final"></div>
+      <p id="s-note"></p>
+      <div class="result-actions">
+        <button class="btn btn-primary btn-lg" id="s-retry">🔁 Run it again</button>
+        <a class="btn btn-ghost btn-lg" href="phrases.html">📖 Study the phrasebook</a>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/data-adult.js"></script>
+<script src="js/speech.js"></script>
+<script src="js/app.js"></script>
+<script src="js/survival.js"></script>
+</body>
+</html>

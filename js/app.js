@@ -29,16 +29,27 @@ function $$(sel, root) { return Array.prototype.slice.call((root || document).qu
 
 /* ------------------------------------------------------------------ header */
 
+/* `owns` lists the extra pages that should light up this nav link, so a game
+   page still shows you which section you're in. */
 const NAV_LINKS = [
-  { href: "index.html",      label: "Home" },
-  { href: "lessons.html",    label: "Lessons" },
-  { href: "games.html",      label: "Games" },
-  { href: "tones.html",      label: "Tones" },
-  { href: "flashcards.html", label: "Flashcards" }
+  { href: "index.html",     label: "Home" },
+  { href: "phrases.html",   label: "Phrasebook" },
+  { href: "dialogues.html", label: "Dialogues" },
+  { href: "games.html",     label: "Practice",
+    owns: ["builder.html", "survival.html", "particles.html", "patterns.html",
+           "reply.html", "roulette.html", "review.html",
+           "quiz.html", "listen.html", "match.html", "flashcards.html"] },
+  { href: "tones.html",     label: "Tones" },
+  { href: "lessons.html",   label: "For Kids" }
 ];
 
+/** The file we're currently on, e.g. "phrases.html". */
+function currentPage() {
+  return location.pathname.split("/").pop() || "index.html";
+}
+
 function renderChrome() {
-  var page = location.pathname.split("/").pop() || "index.html";
+  var page = currentPage();
 
   var header = $("#site-header");
   if (header) {
@@ -48,7 +59,8 @@ function renderChrome() {
         '<a class="logo" href="index.html"><span class="dot">粵</span> Learn Cantonese</a>' +
         '<nav class="nav" aria-label="Main">' +
           NAV_LINKS.map(function (l) {
-            var active = l.href === page ? ' class="active"' : "";
+            var owned = (l.owns || []).indexOf(page) !== -1;
+            var active = (l.href === page || owned) ? ' class="active"' : "";
             return '<a href="' + l.href + '"' + active + '>' + l.label + '</a>';
           }).join("") +
         '</nav>' +
@@ -60,9 +72,9 @@ function renderChrome() {
     footer.className = "site-footer";
     footer.innerHTML =
       '<div class="wrap">' +
-        '<p>Made for beginners and kids learning Cantonese 廣東話 · ' +
+        '<p>Everyday Cantonese 廣東話 for adults — and a gentler track for kids · ' +
         'Romanisation: <strong>Jyutping</strong></p>' +
-        '<p style="font-size:.85rem">Your stars are saved in this browser only — nothing is uploaded anywhere.</p>' +
+        '<p style="font-size:.85rem">Your progress is saved in this browser only — nothing is uploaded anywhere.</p>' +
       '</div>';
   }
 }
@@ -71,10 +83,32 @@ function renderChrome() {
 
 /**
  * Everything the learner has achieved, kept in localStorage under one key.
- * Shape: { stars: 0, learned: ["你好|nei5 hou2", ...], best: { quiz: 8, ... } }
+ * Shape: {
+ *   stars: 0,
+ *   learned: ["你好|nei5 hou2", ...],   words + phrases practised
+ *   best:   { quiz: 8, survival: 24, ... },
+ *   saved:  ["唔該埋單|m4 goi1 maai4 daan1", ...],   phrasebook favourites
+ *   streak: 3, lastDay: "2026-08-11"    consecutive days with any practice
+ * }
+ *
+ * Old saves only have the first three fields, so every reader fills in
+ * defaults rather than assuming the newer shape exists.
  */
 const Progress = (function () {
   var KEY = "cantonese-progress-v1";
+
+  /** Today as YYYY-MM-DD in the learner's own timezone. */
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + "-" +
+           String(d.getMonth() + 1).padStart(2, "0") + "-" +
+           String(d.getDate()).padStart(2, "0");
+  }
+
+  /** Whole days between two YYYY-MM-DD strings. */
+  function daysBetween(a, b) {
+    return Math.round((new Date(b) - new Date(a)) / 86400000);
+  }
 
   function read() {
     try {
@@ -84,10 +118,13 @@ const Progress = (function () {
       data.stars = data.stars || 0;
       data.learned = Array.isArray(data.learned) ? data.learned : [];
       data.best = data.best || {};
+      data.saved = Array.isArray(data.saved) ? data.saved : [];
+      data.streak = data.streak || 0;
+      data.lastDay = data.lastDay || null;
       return data;
     } catch (e) {
       // Private browsing, cleared storage, or corrupt data — start fresh.
-      return { stars: 0, learned: [], best: {} };
+      return { stars: 0, learned: [], best: {}, saved: [], streak: 0, lastDay: null };
     }
   }
 
@@ -136,8 +173,58 @@ const Progress = (function () {
       return read().best[game] || 0;
     },
 
+    /* ----------------------------------------------------- saved phrases */
+
+    /** Add or remove a phrase from the favourites list. Returns the new state. */
+    toggleSaved: function (id) {
+      var d = read();
+      var at = d.saved.indexOf(id);
+      if (at === -1) d.saved.push(id);
+      else d.saved.splice(at, 1);
+      write(d);
+      return at === -1;             // true = it is now saved
+    },
+
+    isSaved: function (id) {
+      return read().saved.indexOf(id) !== -1;
+    },
+
+    getSaved: function () {
+      return read().saved;
+    },
+
+    /* ------------------------------------------------------------ streak */
+
+    /**
+     * Call this whenever the learner actually practises something. Practising
+     * twice in one day doesn't double the streak; skipping a day resets it.
+     * Returns { streak, isNewDay }.
+     */
+    touch: function () {
+      var d = read();
+      var day = today();
+      if (d.lastDay === day) return { streak: d.streak, isNewDay: false };
+
+      var gap = d.lastDay ? daysBetween(d.lastDay, day) : null;
+      d.streak = (gap === 1) ? d.streak + 1 : 1;
+      d.lastDay = day;
+      write(d);
+      return { streak: d.streak, isNewDay: true };
+    },
+
+    /**
+     * The streak as it stands right now — zero if the last practice was
+     * before yesterday, because that run is over.
+     */
+    getStreak: function () {
+      var d = read();
+      if (!d.lastDay) return 0;
+      var gap = daysBetween(d.lastDay, today());
+      return gap <= 1 ? d.streak : 0;
+    },
+
     reset: function () {
-      write({ stars: 0, learned: [], best: {} });
+      write({ stars: 0, learned: [], best: {}, saved: [], streak: 0, lastDay: null });
     }
   };
 })();

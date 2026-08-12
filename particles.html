@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Particles — the little words that carry all the attitude</title>
+  <meta name="description" content="啦 喇 㗎 咩 呢 喎 添 咋 啩 嘅 — learn the Cantonese sentence-final particles that do the work of English tone of voice.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐼</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="site-header"></header>
+
+<main class="wrap section">
+
+  <div class="center">
+    <h1>✨ Sentence-final particles</h1>
+    <p class="lead">
+      English carries attitude in tone of voice. Cantonese carries it in one
+      syllable at the end of the sentence. Drop them and you sound abrupt —
+      which is why learners so often get told they sound rude when they were
+      being perfectly polite.
+    </p>
+  </div>
+
+  <div id="notice-host"></div>
+
+  <!-- reference cards -->
+  <div class="grid grid-3" id="particle-cards" style="margin:34px 0 10px"></div>
+
+  <!-- the game -->
+  <section class="section">
+    <div class="game-shell">
+      <div class="center">
+        <h2>🎯 Which particle?</h2>
+        <p class="lead center" style="margin-inline:auto">
+          Read the meaning in English, then pick the particle that carries it.
+        </p>
+      </div>
+
+      <div class="game-bar" style="margin-top:24px">
+        <span class="score">Question <b id="p-count">1 / 10</b></span>
+        <span class="score">Right: <b id="p-score">0</b></span>
+        <span class="spacer"></span>
+        <a class="btn btn-ghost btn-sm" href="games.html">← Practice</a>
+      </div>
+
+      <div class="progress-track"><div class="progress-fill" id="p-progress"></div></div>
+
+      <div id="p-game">
+        <div class="prompt-card">
+          <div class="p-hanzi hanzi" id="p-stem"></div>
+          <div class="p-sub" id="p-jyut"></div>
+          <div class="p-meaning" id="p-en"></div>
+        </div>
+
+        <div class="options particle-options" id="p-options"></div>
+        <div class="feedback" id="p-feedback"></div>
+        <div class="explain" id="p-why"></div>
+      </div>
+
+      <div class="card result-card" id="p-result" style="display:none">
+        <div class="big-emoji">🎊</div>
+        <h2>Round finished</h2>
+        <div class="result-score" id="p-final"></div>
+        <p id="p-note"></p>
+        <div class="result-actions">
+          <button class="btn btn-primary btn-lg" id="p-again">🔁 Play again</button>
+          <a class="btn btn-ghost btn-lg" href="dialogues.html">🎭 Hear them in dialogues</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/data-adult.js"></script>
+<script src="js/speech.js"></script>
+<script src="js/app.js"></script>
+<script src="js/particles.js"></script>
+</body>
+</html>

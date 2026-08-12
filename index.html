@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Learn Cantonese — fun lessons and games for beginners &amp; kids</title>
-  <meta name="description" content="A free, playful way to start learning Cantonese. Real Jyutping, audio for every word, and games that make new words stick.">
+  <title>Learn Cantonese — everyday phrases for adults, games for kids</title>
+  <meta name="description" content="A free, playful way to learn Cantonese. 240+ phrases adults actually use in Hong Kong, role-play dialogues, speaking games and a daily review — plus a gentler picture-based track for kids.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐼</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,32 +25,49 @@
 
     <div class="wrap hero-grid">
       <div>
-        <span class="pill">🇭🇰 廣東話 · Cantonese for beginners</span>
-        <h1>Learn Cantonese the <span>fun</span> way</h1>
+        <span class="pill">🇭🇰 廣東話 · Cantonese you'll actually use</span>
+        <h1>Learn the Cantonese people <span>really speak</span></h1>
         <p class="lead">
-          Real words, real pronunciation, zero boring drills. Tap any word to hear it,
-          then lock it in with games. Perfect for kids and total beginners.
+          Not "the pen is on the table". Ordering at a cha chaan teng, telling a
+          taxi driver where to stop, haggling at a market, telling your boss the
+          MTR broke down again. Every phrase has audio, Jyutping, and a
+          word-by-word gloss so you can see how it's built.
         </p>
 
         <div class="hero-cta">
-          <a class="btn btn-primary btn-lg" href="lessons.html">📚 Start learning</a>
-          <a class="btn btn-ghost btn-lg" href="games.html">🎮 Play a game</a>
+          <a class="btn btn-primary btn-lg" href="phrases.html">💬 Open the phrasebook</a>
+          <a class="btn btn-ghost btn-lg" href="survival.html">⏱️ 60-second sprint</a>
         </div>
 
         <div class="stat-row" id="home-stats"></div>
       </div>
 
-      <!-- A card that shuffles through real vocabulary so the page feels alive -->
+      <!-- today's phrase, straight from the phrasebook -->
       <div class="hero-card" id="hero-card">
-        <div class="big-emoji" id="hero-emoji">👋</div>
-        <div class="big-hanzi hanzi" id="hero-hanzi">你好</div>
-        <div class="big-jyut" id="hero-jyut">nei5 hou2</div>
-        <div class="big-en" id="hero-en">hello</div>
+        <div class="big-emoji" id="hero-emoji">💬</div>
+        <div class="big-hanzi hanzi" id="hero-hanzi">唔該埋單</div>
+        <div class="big-jyut" id="hero-jyut">m4 goi1 maai4 daan1</div>
+        <div class="big-en" id="hero-en">Bill, please</div>
+        <div class="big-lit" id="hero-lit">please · close · bill</div>
         <div class="hero-card-actions">
-          <button class="btn btn-teal icon-btn" id="hero-speak" aria-label="Hear this word">🔊</button>
-          <button class="btn btn-ghost" id="hero-next">Next word →</button>
+          <button class="btn btn-teal icon-btn" id="hero-speak" aria-label="Hear this phrase">🔊</button>
+          <button class="btn btn-ghost" id="hero-next">Another phrase →</button>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== situations -->
+  <section class="section">
+    <div class="wrap">
+      <div class="center">
+        <h2>💬 Eighteen situations, one phrasebook</h2>
+        <p class="lead">
+          Grouped by where you'd say them, because that's how you'll need to
+          recall them — under pressure, with a waiter looking at you.
+        </p>
+      </div>
+      <div class="grid grid-3" id="home-situations" style="margin-top:32px"></div>
     </div>
   </section>
 
@@ -58,47 +75,66 @@
   <section class="section">
     <div class="wrap">
       <div class="center">
-        <h2>🎮 Learn by playing</h2>
-        <p class="lead">Four games, each one training a different skill.</p>
+        <h2>🎮 Practice that doesn't feel like homework</h2>
+        <p class="lead">Nine ways to drill the same material until it comes out without thinking.</p>
       </div>
 
-      <div class="grid grid-4" style="margin-top:32px">
-        <a class="tile c-purple" href="flashcards.html">
-          <span class="tile-emoji">🃏</span>
-          <h3>Flashcards</h3>
-          <span class="tile-hanzi hanzi">閃卡</span>
-          <p>Flip a card, hear the word, decide if you knew it.</p>
+      <div class="grid grid-3" style="margin-top:32px">
+        <a class="tile c-coral" href="survival.html">
+          <span class="tile-emoji">⏱️</span>
+          <h3>Survival Sprint</h3>
+          <span class="tile-hanzi hanzi">極速挑戰</span>
+          <p>Sixty seconds, as many phrases as you can recognise. Wrong answers eat your clock.</p>
         </a>
-        <a class="tile c-teal" href="match.html">
-          <span class="tile-emoji">🧠</span>
-          <h3>Memory Match</h3>
-          <span class="tile-hanzi hanzi">配對遊戲</span>
-          <p>Find the picture that goes with each Cantonese word.</p>
+        <a class="tile c-blue" href="builder.html">
+          <span class="tile-emoji">🧩</span>
+          <h3>Sentence Builder</h3>
+          <span class="tile-hanzi hanzi">砌句子</span>
+          <p>Tap the chunks into order. Word order stops being a rule and starts being a feeling.</p>
         </a>
-        <a class="tile c-blue" href="listen.html">
-          <span class="tile-emoji">👂</span>
-          <h3>Listen &amp; Choose</h3>
-          <span class="tile-hanzi hanzi">聽力練習</span>
-          <p>Hear a word and pick it out of four. Trains your ear.</p>
+        <a class="tile c-purple" href="particles.html">
+          <span class="tile-emoji">✨</span>
+          <h3>Particles</h3>
+          <span class="tile-hanzi hanzi">語氣詞</span>
+          <p>啦 喇 㗎 咩 呢 — the syllables that stop you sounding blunt. Almost nobody teaches these.</p>
         </a>
-        <a class="tile c-coral" href="quiz.html">
-          <span class="tile-emoji">⚡</span>
-          <h3>Quick Quiz</h3>
-          <span class="tile-hanzi hanzi">小測驗</span>
-          <p>Ten questions, see how many stars you can collect.</p>
+        <a class="tile c-teal" href="dialogues.html">
+          <span class="tile-emoji">🎭</span>
+          <h3>Role-play</h3>
+          <span class="tile-hanzi hanzi">對話練習</span>
+          <p>Ten real scenes. Your lines get hidden and you have to produce them yourself.</p>
+        </a>
+        <a class="tile c-green" href="patterns.html">
+          <span class="tile-emoji">🔬</span>
+          <h3>Pattern Lab</h3>
+          <span class="tile-hanzi hanzi">句式</span>
+          <p>Learn one frame, say thirty things. The fastest route out of phrasebook Cantonese.</p>
+        </a>
+        <a class="tile c-yellow" href="tones.html">
+          <span class="tile-emoji">🎵</span>
+          <h3>Tone Trainer</h3>
+          <span class="tile-hanzi hanzi">聲調</span>
+          <p>Six tones, one sound. Get this wrong and 詩 becomes 時. Train your ear early.</p>
+        </a>
+        <a class="tile c-pink" href="reply.html">
+          <span class="tile-emoji">🗣️</span>
+          <h3>Say It Back</h3>
+          <span class="tile-hanzi hanzi">對答</span>
+          <p>They've stopped talking and it's your turn. Four replies, one that actually answers.</p>
+        </a>
+        <a class="tile c-blue" href="roulette.html">
+          <span class="tile-emoji">🎡</span>
+          <h3>Phrase Roulette</h3>
+          <span class="tile-hanzi hanzi">轉盤</span>
+          <p>Spin, land on a situation, say it out loud before you're allowed to peek. No options.</p>
+        </a>
+        <a class="tile c-green" href="review.html">
+          <span class="tile-emoji">🗓️</span>
+          <h3>Daily Mix</h3>
+          <span class="tile-hanzi hanzi">每日溫習</span>
+          <p>Twelve questions built from what you've starred. A new set every midnight.</p>
         </a>
       </div>
-    </div>
-  </section>
-
-  <!-- ====================================================== categories -->
-  <section class="section">
-    <div class="wrap">
-      <div class="center">
-        <h2>📚 What you'll learn</h2>
-        <p class="lead">Nine topics, everyday words first — the ones you'd actually use on your first day in Hong Kong.</p>
-      </div>
-      <div class="grid grid-3" id="home-categories" style="margin-top:32px"></div>
     </div>
   </section>
 
@@ -107,13 +143,13 @@
     <div class="wrap">
       <div class="card c-purple" style="text-align:center; border-color:var(--purple)">
         <span style="font-size:3rem">🎵</span>
-        <h2>Cantonese has six tones</h2>
+        <h2>Six tones, and they're not optional</h2>
         <p class="lead center" style="margin-inline:auto">
-          Say <strong class="hanzi">si</strong> with a high flat voice and it means <em>poem</em> (詩).
-          Say it low and falling and it means <em>time</em> (時). Same sound, different meaning —
-          this is the one thing beginners must get right.
+          Say <strong class="hanzi">si</strong> high and flat and it means <em>poem</em> (詩).
+          Say it low and falling and it means <em>time</em> (時). Adults tend to
+          push tones to "later" and then plateau — spend twenty minutes on them now instead.
         </p>
-        <a class="btn btn-purple btn-lg" href="tones.html">🎧 Hear all six tones</a>
+        <a class="btn btn-purple btn-lg" href="tones.html">🎧 Hear all six</a>
       </div>
     </div>
   </section>
@@ -121,22 +157,58 @@
   <!-- ========================================================= how-to -->
   <section class="section">
     <div class="wrap">
-      <div class="center"><h2>🌟 How to use this site</h2></div>
+      <div class="center"><h2>🌟 How to actually get somewhere</h2></div>
       <div class="grid grid-3" style="margin-top:28px">
         <div class="card">
-          <h3>1. Listen first 👂</h3>
-          <p>Tap the 🔊 on any word before you try to read it. Cantonese spelling
-             won't help you — your ears will.</p>
+          <h3>1. One situation at a time 🎯</h3>
+          <p>Don't graze the whole phrasebook. Take <em>Ordering Food</em>, learn the
+             fifteen phrases, then go and use them this week. Context is what makes
+             them stick.</p>
         </div>
         <div class="card">
-          <h3>2. Copy out loud 🗣️</h3>
-          <p>Say it back straight away, even if it feels silly. Tones only stick
-             when your mouth practises them, not just your eyes.</p>
+          <h3>2. Read the literal gloss 🔎</h3>
+          <p>Every phrase shows its word-by-word breakdown. Once you see that 有冇
+             is "have, not-have", you can build a hundred questions you were
+             never taught.</p>
         </div>
         <div class="card">
-          <h3>3. Play daily ⭐</h3>
-          <p>Ten minutes of games beats an hour of staring at lists. Collect stars
-             and watch your word count climb.</p>
+          <h3>3. Say it out loud, badly 🗣️</h3>
+          <p>Role-play mode hides your lines on purpose. Producing a sentence
+             wrong out loud teaches you more than reading it right ten times.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================== tracks -->
+  <section class="section">
+    <div class="wrap">
+      <div class="center">
+        <h2>👨‍👩‍👧 Learning with a kid?</h2>
+        <p class="lead">There's a whole second track built for them — same audio, gentler pace, pictures instead of glosses.</p>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:30px">
+        <div class="card track c-blue">
+          <h3>🧑‍💼 The adult track</h3>
+          <ul>
+            <li>240+ phrases across 18 real-life situations</li>
+            <li>Word-by-word glosses and usage notes</li>
+            <li>Ten role-play scenes, sentence building, particles</li>
+            <li>Speaking games and a daily review that remembers what you missed</li>
+          </ul>
+          <a class="btn btn-blue" href="phrases.html">Start with the phrasebook →</a>
+        </div>
+
+        <div class="card track c-pink">
+          <h3>🧒 The kids' track</h3>
+          <ul>
+            <li>90 single words with a picture for each one</li>
+            <li>Nine friendly topics — animals, colours, food</li>
+            <li>Flashcards, memory match, listening game</li>
+            <li>Stars to collect, no reading required</li>
+          </ul>
+          <a class="btn btn-pink" href="lessons.html" style="background:var(--pink)">Take me to the kids' side →</a>
         </div>
       </div>
     </div>
@@ -147,6 +219,7 @@
 <footer id="site-footer"></footer>
 
 <script src="js/data.js"></script>
+<script src="js/data-adult.js"></script>
 <script src="js/speech.js"></script>
 <script src="js/app.js"></script>
 <script src="js/home.js"></script>

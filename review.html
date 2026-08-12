@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Mix — twelve Cantonese questions, new every day</title>
+  <meta name="description" content="A twelve-question daily review that mixes reading, listening and recall, weighted towards the phrases you've starred and practised.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐼</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="site-header"></header>
+
+<main class="wrap section">
+
+  <div class="game-shell">
+
+    <div class="center">
+      <h1>🗓️ Daily Mix</h1>
+      <p class="lead">
+        Twelve questions, three different ways of being asked, and a set that
+        changes at midnight. Weighted towards the phrases you've starred and
+        the ones you've already met — with a few new ones so the pile grows.
+      </p>
+    </div>
+
+    <div id="notice-host"></div>
+
+    <!-- start screen -->
+    <div class="card center" id="d-start">
+      <div class="big-emoji" style="font-size:3.4rem">🗓️</div>
+      <h2 id="d-date"></h2>
+      <p class="lead center" style="margin-inline:auto" id="d-blurb"></p>
+
+      <div class="stat-row" style="justify-content:center" id="d-stats"></div>
+
+      <button class="btn btn-primary btn-lg" id="d-go" style="margin-top:20px">▶️ Start today's mix</button>
+      <p class="dare-hint" id="d-done-note" style="display:none">✅ You've already finished today's mix — running it again won't break anything.</p>
+    </div>
+
+    <!-- the game -->
+    <div id="d-game" style="display:none">
+      <div class="game-bar">
+        <span class="score">Q <b id="d-num">1</b>/12</span>
+        <span class="score">Right: <b id="d-score">0</b></span>
+        <span class="score streak-badge" id="d-streak"></span>
+        <span class="spacer"></span>
+        <button class="btn btn-ghost btn-sm" id="d-quit">Stop</button>
+      </div>
+
+      <div class="progress-track"><div class="progress-fill" id="d-progress"></div></div>
+
+      <div class="prompt-card">
+        <div class="p-sub" id="d-kind"></div>
+        <div class="p-hanzi" id="d-hanzi" style="display:none"></div>
+        <div class="cue-jyut" id="d-jyut" style="display:none"></div>
+        <div class="p-en" id="d-en" style="display:none"></div>
+        <div class="cue-actions" id="d-audio-row" style="display:none">
+          <button class="btn btn-teal icon-btn" id="d-say" aria-label="Hear it">🔊</button>
+          <button class="btn btn-ghost btn-sm" id="d-slow">🐢 Slowly</button>
+        </div>
+      </div>
+
+      <div class="options" id="d-options"></div>
+      <div class="feedback" id="d-feedback"></div>
+      <div class="explain" id="d-explain"></div>
+    </div>
+
+    <!-- result -->
+    <div class="card result-card" id="d-result" style="display:none">
+      <div class="big-emoji">🌤️</div>
+      <h2>Mix complete</h2>
+      <div class="result-score" id="d-final"></div>
+      <p id="d-note"></p>
+      <div id="d-missed"></div>
+      <div class="result-actions">
+        <button class="btn btn-primary btn-lg" id="d-retry">🔁 Run it again</button>
+        <a class="btn btn-ghost btn-lg" href="phrases.html">📖 Star some more phrases</a>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/data-adult.js"></script>
+<script src="js/speech.js"></script>
+<script src="js/app.js"></script>
+<script src="js/review.js"></script>
+</body>
+</html>
